@@ -1,6 +1,6 @@
 ###Function list
 
-####OneWire functions
+#### - OneWire functions
 
 |Function name                 |Description                                                       |
 |------------------------------|:----------------------------------------------------------------:|
@@ -10,7 +10,7 @@
 |`OneWireWriteByte( )`         |Write whole byte to OneWire bus                                   |
 |`OneWireReadByte( )`          |Read whole byte from OneWire bus                                  |
 
-####Dallas1820 functions
+#### - Dallas1820 functions
 
 |Function name                 |Description                                                                  |
 |------------------------------|:---------------------------------------------------------------------------:|
@@ -31,7 +31,7 @@
 
 ###Types information
 
-####OneWireConfiguration
+#### - OneWireConfiguration
 `OneWireConfiguration` type is used to store information like pointers to I/O ports and ROM, here's definition:
 
 ```c
@@ -47,3 +47,19 @@ typedef struct OneWireConfiguration
 
 } OneWireConfiguration;
 ```
+
+Later You can set values of this type variables like this:
+```c
+{ &DDRC, &PORTC, &PINC, ( 1 << 0 ), 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }
+```
+
+Members meaning:
+
+|Member number|Byte function                                                                  |
+|:-----------:|:-----------------------------------------------------------------------------:|
+|0            |Port direction register pointer (`volatile uint8_t`)                           |
+|1            |Port output register pointer (`volatile uint8_t`)                              |
+|2            |Port input register pointer (`volatile uint8_t`)                               |
+|3            |8-bit mask (1 means pin on which DS1820 is connected) (`unsigned char`)        |
+|4            |Flags, not used yet (`unsigned char`)                                          |
+|5            |8 bytes of ROM addres (`unsigned char [8]`)                                    |
