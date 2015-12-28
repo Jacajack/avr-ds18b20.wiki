@@ -78,5 +78,5 @@ Above code step by step:
 
 **Note: Important thing is, that You can't use `printf( )`. You'll have to code Your own function for sending data through UART, but that's easy, so don't worry.**
 
-###Documentation
-For more technical specification visit this wiki page.
+###Specification
+For more technical specification visit [this wiki page](https://github.com/Jacajack/avr-dallas1820/wiki/Specification).
