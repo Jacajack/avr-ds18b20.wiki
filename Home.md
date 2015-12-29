@@ -1,8 +1,9 @@
-# Welcome to the wiki!
+# Welcome to the wiki! 
 `Avr-dallas1820` is a **C** library for AVR microcontrollers to control DS1820 temperature sensors.
 It's pretty simple to use and should work with most of AVR family devices.
 Below You'll find description of functions and code snippets, have fun!
 
+**Note: Work is still in progress, wiki is incomplete**
 ![DS1820](http://i00.i.aliimg.com/wsphoto/v0/559087866/10PCS-X-100-New-DALLAS-DS18S20-font-b-DS1820-b-font-font-b-Temperature-b-font.jpg)<br>*DS1820 temperature sensor*
 
 ## Adding to project
