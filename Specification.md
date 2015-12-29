@@ -30,6 +30,8 @@
 
 **Note: Some function names contain "18*B*20" instead of "1820". That means there is possibility they *won't* work with DS1820, and will only work with newer version - DS18B20**
 
+<hr>
+
 ### OneWireConfiguration
 
 `OneWireConfiguration` type is used to store information like pointers to I/O ports and ROM, here's definition:
