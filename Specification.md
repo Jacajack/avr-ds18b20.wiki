@@ -21,7 +21,7 @@
 |`Dallas1820ReadROM()`         |Read DS1820 ROM address to given configuration struct                        |
 |`Dallas1820ReadROMArray()`    |Read DS1820 ROM address to given array pointer                               |
 |`Dallas18B20ToCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
-|`Dallas1820VerifyResponse()`  |Verify if temperature was read correctry                                     |
+|`Dallas1820VerifyResponse()`  |Verify if temperature was read correctly                                     |
 |`Dallas1820Config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
 |`Dallas1820CRC8()`            |Calculate CRC8 from given data pointer                                       |
 
@@ -64,3 +64,12 @@ Members meaning:
 |3            |8-bit mask (1 means pin on which DS1820 is connected) (`unsigned char`)        |
 |4            |Flags, not used yet (`unsigned char`)                                          |
 |5            |8 bytes of ROM addres (`unsigned char [8]`)                                    |
+
+### Errors returned by function
+
+|Error value|                                                                                 |
+|:---------:|---------------------------------------------------------------------------------|
+|0          |No error, everything is fine                                                     |
+|1          |CRC8 error, check whether more DS1820 sensors are connected to the same pin      |
+|2          |Communication error, no connection, check Your wiring                            |
+|3          |Only zeros received, check pull-up resistor on OneWire bus                       |                          
