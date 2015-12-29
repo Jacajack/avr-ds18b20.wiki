@@ -66,6 +66,8 @@ Members meaning:
 |4            |Flags, not used yet (`unsigned char`)                                          |
 |5            |8 bytes of ROM addres (`unsigned char [8]`)                                    |
 
+<hr>
+
 ### Errors returned by function
 
 |Error value|Error meaning                                                                    |
