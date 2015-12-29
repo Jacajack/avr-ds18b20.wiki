@@ -67,7 +67,7 @@ Members meaning:
 
 ### Errors returned by function
 
-|Error value|                                                                                 |
+|Error value|Error meaning                                                                    |
 |:---------:|---------------------------------------------------------------------------------|
 |0          |No error, everything is fine                                                     |
 |1          |CRC8 error, check whether more DS1820 sensors are connected to the same pin      |
