@@ -14,15 +14,15 @@
 
 |Function name                 |Description                                                                  |
 |------------------------------|:---------------------------------------------------------------------------:|
-|`ds1820Request()`         |Start temperature conversion request                                         |
-|`ds18b20Read()`           |Read temperature from DS18B20 on given pin (No ROM matching)                 | 
-|`ds18b20MatchRead()`      |Read temperature from DS18B20 on given pin (With ROM matching<sup>1</sup>)   |
-|`ds18b20ArrayMatchRead()` |Read temperature from DS18B20 on given pin (With ROM matching<sup>2</sup>)   |
-|`ds1820ReadROM()`         |Read DS1820 ROM address to given configuration struct                        |
-|`ds1820ReadROMArray()`    |Read DS1820 ROM address to given array pointer                               |
-|`ds18b20ToCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
-|`ds1820Verify()`          |Verify if temperature was read correctly                                     |
-|`ds1820Config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
+|`ds1820request()`         |Start temperature conversion request                                         |
+|`ds18b20read()`           |Read temperature from DS18B20 on given pin (No ROM matching)                 | 
+|`ds18b20matchRead()`      |Read temperature from DS18B20 on given pin (With ROM matching<sup>1</sup>)   |
+|`ds18b20arrayMatchRead()` |Read temperature from DS18B20 on given pin (With ROM matching<sup>2</sup>)   |
+|`ds1820readROM()`         |Read DS1820 ROM address to given configuration struct                        |
+|`ds1820readROMArray()`    |Read DS1820 ROM address to given array pointer                               |
+|`ds18b20toCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
+|`ds1820verify()`          |Verify if temperature was read correctly                                     |
+|`ds1820config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
 |`ds1820CRC8()`            |Calculate CRC8 from given data pointer                                       |
 
 <sup>1</sup> - You need to write ROM to configuration struct before<br>
