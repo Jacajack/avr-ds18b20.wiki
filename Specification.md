@@ -4,26 +4,26 @@
 
 |Function name                 |Description                                                       |
 |------------------------------|:----------------------------------------------------------------:|
-|`OneWireInit()`               |Initialize OneWire bus for data transmission                      |
-|`OneWireWrite()`              |Write single bit to OneWire bus                                   |
-|`OneWiteRead()`               |Read single bit from OneWire bus                                  |
-|`OneWireWriteByte()`          |Write whole byte to OneWire bus                                   |
-|`OneWireReadByte()`           |Read whole byte from OneWire bus                                  |
+|`onewireInit()`               |Initialize OneWire bus for data transmission                      |
+|`onewireWrite()`              |Write single bit to OneWire bus                                   |
+|`onewireRead()`               |Read single bit from OneWire bus                                  |
+|`onewireWriteByte()`          |Write whole byte to OneWire bus                                   |
+|`onewireReadByte()`           |Read whole byte from OneWire bus                                  |
 
 #### - Dallas1820 functions
 
 |Function name                 |Description                                                                  |
 |------------------------------|:---------------------------------------------------------------------------:|
-|`Dallas1820Request()`         |Start temperature conversion request                                         |
-|`Dallas18B20Read()`           |Read temperature from DS18B20 on given pin (No ROM matching)                 | 
-|`Dallas18B20MatchRead()`      |Read temperature from DS18B20 on given pin (With ROM matching<sup>1</sup>)   |
-|`Dallas18B20ArrayMatchRead()` |Read temperature from DS18B20 on given pin (With ROM matching<sup>2</sup>)   |
-|`Dallas1820ReadROM()`         |Read DS1820 ROM address to given configuration struct                        |
-|`Dallas1820ReadROMArray()`    |Read DS1820 ROM address to given array pointer                               |
-|`Dallas18B20ToCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
-|`Dallas1820VerifyResponse()`  |Verify if temperature was read correctly                                     |
-|`Dallas1820Config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
-|`Dallas1820CRC8()`            |Calculate CRC8 from given data pointer                                       |
+|`ds1820Request()`         |Start temperature conversion request                                         |
+|`ds18b20Read()`           |Read temperature from DS18B20 on given pin (No ROM matching)                 | 
+|`ds18b20MatchRead()`      |Read temperature from DS18B20 on given pin (With ROM matching<sup>1</sup>)   |
+|`ds18b20ArrayMatchRead()` |Read temperature from DS18B20 on given pin (With ROM matching<sup>2</sup>)   |
+|`ds1820ReadROM()`         |Read DS1820 ROM address to given configuration struct                        |
+|`ds1820ReadROMArray()`    |Read DS1820 ROM address to given array pointer                               |
+|`ds18b20ToCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
+|`ds1820Verify()`          |Verify if temperature was read correctly                                     |
+|`ds1820Config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
+|`ds1820CRC8()`            |Calculate CRC8 from given data pointer                                       |
 
 <sup>1</sup> - You need to write ROM to configuration struct before<br>
 <sup>2</sup> - You need to specify pointer to ROM stored in array<br>
@@ -37,22 +37,22 @@
 `OneWireConfiguration` type is used to store information like pointers to I/O ports and ROM, here's definition:
 
 ```c
-typedef struct OneWireConfiguration
+typedef struct OnewireConf
 {
-    volatile uint8_t *PortDirection; //Pointer to DDR register
-    volatile uint8_t *Port; //Pointer to PORT register
-    volatile uint8_t *PortInput; //Pointer to PIN register
-    unsigned char Mask; //Port mask
-    unsigned char Flags; //Additional configuration flags for fututre use
+    volatile uint8_t *portDirection; //Pointer to DDR register
+    volatile uint8_t *port; //Pointer to PORT register
+    volatile uint8_t *portInput; //Pointer to PIN register
+    unsigned char mask; //Port mask
+    unsigned char flags; //Additional configuration flags for fututre use
 
-    unsigned char ROM[8]; //ROM address
+    unsigned char rom[8]; //ROM address
 
-} OneWireConfiguration;
+} OnewireConf;
 ```
 
 Later You can set values of this type variables like this:
 ```c
-{ &DDRC, &PORTC, &PINC, ( 1 << 0 ), 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }
+{ &DDRC, &PORTC, &PINC, ( 1 << 0 ), 0, { 0 } }
 ```
 
 Members meaning:
