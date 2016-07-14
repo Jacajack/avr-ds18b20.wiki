@@ -23,7 +23,7 @@
 |`ds18b20toCelcius()`      |Convert temperature from DS1820 integer to Celcius degrees                   |
 |`ds1820verify()`          |Verify if temperature was read correctly                                     |
 |`ds1820config()`          |Write DS1820 internal configuration, or thermostat trigger values            |
-|`ds1820CRC8()`            |Calculate CRC8 from given data pointer                                       |
+|`ds1820crc8()`            |Calculate CRC8 from given data pointer                                       |
 
 <sup>1</sup> - You need to write ROM to configuration struct before<br>
 <sup>2</sup> - You need to specify pointer to ROM stored in array<br>
@@ -45,14 +45,14 @@ typedef struct OnewireConf
     unsigned char mask; //Port mask
     unsigned char flags; //Additional configuration flags for fututre use
 
-    unsigned char rom[8]; //ROM address
+    unsigned char *rom; //ROM address
 
 } OnewireConf;
 ```
 
 Later You can set values of this type variables like this:
 ```c
-{ &DDRC, &PORTC, &PINC, ( 1 << 0 ), 0, { 0 } }
+{ &DDRC, &PORTC, &PINC, ( 1 << 0 ), 0, NULL }
 ```
 
 Members meaning:
