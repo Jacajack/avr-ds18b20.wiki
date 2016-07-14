@@ -9,15 +9,15 @@ Below you'll find description of functions and code snippets, have fun!
 
 ## Adding to project
 Whole library contains 4 files:
- - `OneWire.c` - contains OneWire communication protocol related things
- - `OneWire.h` - OneWire function prototypes etc.
- - `Dallas1820.c` - contains stuff for using DS1820 sensor
- - `Dallas1820.h` - Dallas1820 function prototypes and other boring things
+ - `onewire.c` - contains OneWire communication protocol related things
+ - `onewire.h` - OneWire function prototypes etc.
+ - `ds1820.c` - contains stuff for using DS1820 sensor
+ - `ds1820.h` - Dallas1820 function prototypes and other boring things
 
 You need to add `*.c` files to project and include `*.h` files in your main file using `#include` directive.
 It should look like this:
 ```c
-#include "Dallas1820/Dallas1820.h"
+#include "ds1820.h"
 ```
 
 ## Wiring
@@ -37,7 +37,7 @@ Below you can find code example for reading ROM and Temperature from sensor.
 #include "../include/ds1820.h"
 
 char txt[80];
-OnewireConf thermo = { &DDRB, &PORTB, &PINB, ( 1 << 0 ), 0, { 0 } };
+OnewireConf thermo = { &DDRB, &PORTB, &PINB, ( 1 << 0 ), 0, NULL };
 
 int main( )
 {
