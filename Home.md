@@ -38,6 +38,8 @@ Functions described above disable global interrupts when they are called, but `S
  - `ds18b20wsp( ... )` - writes configuration bytes in sensor's scratchpad
  - `ds18b20csp( ... )` - copies sensor's configuration into its EEPROM
 
+<hr>
+
 ### ds18b20convert
 **Description:** requests temperature conversion on selected sensor.
 Conversion duration may vary, depending on sensor's precision. Please take look at datasheet.
@@ -116,7 +118,7 @@ To set precision, pass those macros as the last argument:
 <hr>
 
 ### ds18b20csp
-**Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process that takes around 10ms.
+**Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process and it takes around 10ms.
 
 |Argument|Description|
 |----|----|-----------|
