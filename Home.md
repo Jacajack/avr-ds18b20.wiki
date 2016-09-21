@@ -135,7 +135,7 @@ Every function described above also returns an error code. Those are possible va
 | Value |       Macro        | Description |
 |:-----:|:------------------:|-------------|
 | 0     |`DS18B20_ERROR_OK`  | No error occurred |
-| 1     |`DS18B20_ERROR_CRC` | Received data is invalid |
-| 2     |`DS18B20_ERROR_COMM`| Communication error occurred |
+| 1     |`DS18B20_ERROR_COMM`| Communication error occurred |
+| 2     |`DS18B20_ERROR_CRC` | Received data is invalid |
 | 3     |`DS18B20_ERROR_PULL`| Only zero's were received. This is most likely an issue with pull-up resistor on 1-Wire bus |
 | 4     |`DS18B20_ERROR_OTHER`| Some other error occurred. For example, user tried to read ROM with `ds18b20rom` into `NULL` pointer |
