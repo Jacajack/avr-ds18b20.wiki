@@ -1,69 +1,129 @@
-# Welcome to the wiki! 
-**Note: Work is still in progress, wiki is incomplete**
+# avr-ds18b20
 
-`Avr-dallas1820` is a **C** library for AVR microcontrollers to control DS1820 temperature sensors.
-It's pretty simple to use and should work with most of AVR family devices.
-Below you'll find description of functions and code snippets, have fun!
+[![The MIT License](https://img.shields.io/badge/license-MIT-orange.svg?style=flat-square)](http://opensource.org/licenses/MIT) [![Travis CI](https://img.shields.io/travis/Jacajack/avr-ds18b20.svg?style=flat-square)](https://travis-ci.org/Jacajack/avr-ds18b20)
 
-![DS1820](http://i00.i.aliimg.com/wsphoto/v0/559087866/10PCS-X-100-New-DALLAS-DS18S20-font-b-DS1820-b-font-font-b-Temperature-b-font.jpg)<br>*DS1820 temperature sensor*
+This is detailed description of `avr-ds18b20` library. If you have any questions feel free to [email me](mailto:mrjjot@gmail.com).
 
-## Adding to project
-Whole library contains 4 files:
- - `onewire.c` - contains OneWire communication protocol related things
- - `onewire.h` - OneWire function prototypes etc.
- - `ds1820.c` - contains stuff for using DS1820 sensor
- - `ds1820.h` - Dallas1820 function prototypes and other boring things
+# 1-Wire
 
-You need to add `*.c` files to project and include `*.h` files in your main file using `#include` directive.
-It should look like this:
-```c
-#include "ds1820.h"
-```
+1-Wire library consists of three functions:
+ - `onewireInit( ... )` - initiates 1-Wire bus (sends reset inpulse)
+ - `onewireRead( ... )` - reads single byte from 1-Wire bus
+ - `onewireWrite( ... )` - writes single byte to 1-Wire bus
 
-## Wiring
-Basic wiring is really, really simple: <br><br>
-![Basic wiring](http://i.imgur.com/40N8lFl.png)
-For testing you can use breadboard, AVR, two resistors, and couple of wires.
+Each of those functions takes arguments such as:
+ - port output register address (e.g. `&PORTA` or `&PORTC`)
+ - port direction register address (e.g. `&DDRC` or `&DDRD`)
+ - port input register address (e.g. `&PINC` or `&PINB`)
+ - a bit mask (e.g. `( 1 << 5 )` when sensors is connected to the pin 5)
 
-## Sample code
-Using this library shouldn't be a problem for anyone, because of its simplicity.
-Below you can find code example for reading ROM and Temperature from sensor.
-```c
-#include <avr/io.h>
-#include <util/delay.h>
-#include <stdio.h>
+and in case of `onewireWrite` an `uint8_t` value to be sent.
 
-#include "uart.h"
-#include "../include/ds1820.h"
+Additionally, `onewireInit` function returns an error code, which can be one of those values:
 
-char txt[80];
-OnewireConf thermo = { &DDRB, &PORTB, &PINB, ( 1 << 0 ), 0, NULL };
+| Value |       Macro        | Description |
+|:-----:|:------------------:|-------------|
+| 0     |`ONEWIRE_ERROR_OK`  | No error occurred |
+| 1     |`ONEWIRE_ERROR_COMM`| Communication error occurred |
 
-int main( )
-{
-	uartInit( 9600 );
+Functions described above disable global interrupts when they are called, but `SREG` value is restored before they exit.
 
-	while ( 1 )
-	{
-		//Read temperature
-		ds1820request( &thermo );
-		sprintf( txt, "raw: %d\n", ds18b20read( &thermo ) );
-		uartSend( txt );
+# DS18B20
 
-		//Delay
-		_delay_ms( 1000 );
-	}
+`avr-ds18b20` library contains following functions:
+ - `ds18b20convert( ... )` - requests temperature conversion on selected sensor
+ - `ds18b20read( ... )` - reads temperature from sensors (obtained during last conversion)
+ - `ds18b20rom( ... )` - reads ROM address of the sensor
+ - `ds18b20rsp( ... )` - reads sensor's scratchpad contents
+ - `ds18b20wsp( ... )` - writes configuration bytes in sensor's scratchpad
+ - `ds18b20csp( ... )` - copies sensor's configuration into its EEPROM
 
-	return 0;
-}
-```
-Above code step by step:
- - Create variable with sensor configuration (Direction register, output register, input register, mask, etc.)
- - In loop:
-  - Begin temperature conversion.
-  - Use data
-  - Wait 1s
+##### ds18b20convert
+**Description:** requests temperature conversion on selected sensor.
+Conversion duration may vary, depending on sensor's precision. Please take look at datasheet.
 
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
 
-###Specification
-For more technical specification visit [this wiki page](https://github.com/Jacajack/avr-dallas1820/wiki/Specification).
+##### ds18b20read
+**Description:** reads temperature data from sensor into an `int16_t` variable. Returned value is actual temperature multiplied by 16 (`DS18B20_MUL` value)
+
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
+|`int16_t *temperature`|Temperature data is going to be stored in the variable under this address|
+
+##### ds18b20rom
+**Description:** reads rom address into array.
+
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address is going to be stored here (8b)|
+
+##### ds18b20rsp
+**Description:** reads sensor's scratchpad content into array.
+
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
+|`uint8_t *sp`|Scratchpad content is going to be stored here (9b)|
+
+##### ds18b20wsp
+**Description:** writes configuration bytes in sensor's scratchpad. Sensor's precision can be set this way.
+
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
+|`uint8_t tl`|Thermostat low temperature|
+|`uint8_t th`|Thermostat hight temperature|
+|`uint8_t conf`|Configuration data|
+
+To set precision, pass those macros as the last argument:
+ - `DS18B20_RES09` - 9 bits
+ - `DS18B20_RES10` - 10 bits
+ - `DS18B20_RES11` - 11 bits
+ - `DS18B20_RES12` - 12 bits
+
+##### ds18b20csp
+**Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process that takes around 10ms.
+
+|Argument|Description|
+|----|----|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
+
+<hr>
+
+Every function described above also returns an error code. Those are possible values:
+
+| Value |       Macro        | Description |
+|:-----:|:------------------:|-------------|
+| 0     |`DS18B20_ERROR_OK`  | No error occurred |
+| 1     |`DS18B20_ERROR_CRC` | Received data is invalid |
+| 2     |`DS18B20_ERROR_COMM`| Communication error occurred |
+| 3     |`DS18B20_ERROR_PULL`| Only zero's were received. This is most likely an issue with pull-up resistor on 1-Wire bus |
+| 4     |`DS18B20_ERROR_OTHER`| Some other error occurred. For example, user tried to read ROM with `ds18b20rom` into `NULL` pointer |
