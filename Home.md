@@ -38,7 +38,7 @@ Functions described above disable global interrupts when they are called, but `S
  - `ds18b20wsp( ... )` - writes configuration bytes in sensor's scratchpad
  - `ds18b20csp( ... )` - copies sensor's configuration into its EEPROM
 
-##### ds18b20convert
+### ds18b20convert
 **Description:** requests temperature conversion on selected sensor.
 Conversion duration may vary, depending on sensor's precision. Please take look at datasheet.
 
@@ -50,7 +50,9 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 |`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
 |`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
 
-##### ds18b20read
+<hr>
+
+### ds18b20read
 **Description:** reads temperature data from sensor into an `int16_t` variable. Returned value is actual temperature multiplied by 16 (`DS18B20_MUL` value)
 
 |Argument|Description|
@@ -62,7 +64,9 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 |`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
 |`int16_t *temperature`|Temperature data is going to be stored in the variable under this address|
 
-##### ds18b20rom
+<hr>
+
+### ds18b20rom
 **Description:** reads rom address into array.
 
 |Argument|Description|
@@ -73,7 +77,9 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 |`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
 |`uint8_t *rom`|ROM address is going to be stored here (8b)|
 
-##### ds18b20rsp
+<hr>
+
+### ds18b20rsp
 **Description:** reads sensor's scratchpad content into array.
 
 |Argument|Description|
@@ -85,7 +91,9 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 |`uint8_t *rom`|ROM address (`NULL` if you want to skip matching)|
 |`uint8_t *sp`|Scratchpad content is going to be stored here (9b)|
 
-##### ds18b20wsp
+<hr>
+
+### ds18b20wsp
 **Description:** writes configuration bytes in sensor's scratchpad. Sensor's precision can be set this way.
 
 |Argument|Description|
@@ -105,7 +113,9 @@ To set precision, pass those macros as the last argument:
  - `DS18B20_RES11` - 11 bits
  - `DS18B20_RES12` - 12 bits
 
-##### ds18b20csp
+<hr>
+
+### ds18b20csp
 **Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process that takes around 10ms.
 
 |Argument|Description|
