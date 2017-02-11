@@ -5,3 +5,4 @@ make MCU=atmega328p F_CPU=16000000U
 ```
 
 Makefile creates `obj` and `lib` directories - there you will find object files and static library files to add to your project.
+
