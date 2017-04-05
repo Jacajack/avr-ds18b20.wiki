@@ -45,7 +45,7 @@ Functions described above disable global interrupts when they are called, but `S
 Conversion duration may vary, depending on sensor's precision. Please take look at datasheet.
 
 |Argument|Description|
-|----|----|-----------|
+|-----|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
@@ -58,7 +58,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 **Description:** reads temperature data from sensor into an `int16_t` variable. Returned value is actual temperature multiplied by 16 (`DS18B20_MUL` value)
 
 |Argument|Description|
-|----|----|-----------|
+|-------|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
@@ -72,7 +72,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 **Description:** reads rom address into array.
 
 |Argument|Description|
-|----|----|-----------|
+|--------|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
@@ -85,7 +85,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 **Description:** reads sensor's scratchpad content into array.
 
 |Argument|Description|
-|----|----|-----------|
+|--------|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
@@ -99,7 +99,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 **Description:** writes configuration bytes in sensor's scratchpad. Sensor's precision can be set this way.
 
 |Argument|Description|
-|----|----|-----------|
+|--------|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
