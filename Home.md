@@ -121,7 +121,7 @@ To set precision, pass those macros as the last argument:
 **Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process and it takes around 10ms.
 
 |Argument|Description|
-|----|----|-----------|
+|--------|-----------|
 |`volatile uint8_t *port`|Port output register address|
 |`volatile uint8_t *direction`|Port direction register address|
 |`volatile uint8_t *portin`|Port input register address|
