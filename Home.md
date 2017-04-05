@@ -40,7 +40,7 @@ Functions described above disable global interrupts when they are called, but `S
 
 <hr>
 
-### ds18b20convert
+### ds18b20convert( port, direction, portin, mask, rom )
 **Description:** requests temperature conversion on selected sensor.
 Conversion duration may vary, depending on sensor's precision. Please take look at datasheet.
 
@@ -54,7 +54,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 
 <hr>
 
-### ds18b20read
+### ds18b20read( port, direction, portin, mask, rom, temperature )
 **Description:** reads temperature data from sensor into an `int16_t` variable. Returned value is actual temperature multiplied by 16 (`DS18B20_MUL` value)
 
 |Argument|Description|
@@ -68,7 +68,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 
 <hr>
 
-### ds18b20rom
+### ds18b20rom( port, direction, portin, mask, rom )
 **Description:** reads rom address into array.
 
 |Argument|Description|
@@ -81,7 +81,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 
 <hr>
 
-### ds18b20rsp
+### ds18b20rsp( port, direction, portin, mask, rom, sp )
 **Description:** reads sensor's scratchpad content into array.
 
 |Argument|Description|
@@ -95,7 +95,7 @@ Conversion duration may vary, depending on sensor's precision. Please take look 
 
 <hr>
 
-### ds18b20wsp
+### ds18b20wsp( port, direction, portin, mask, rom, tl, th, conf )
 **Description:** writes configuration bytes in sensor's scratchpad. Sensor's precision can be set this way.
 
 |Argument|Description|
@@ -117,7 +117,7 @@ To set precision, pass those macros as the last argument:
 
 <hr>
 
-### ds18b20csp
+### ds18b20csp( port, direction, portin, mask, rom )
 **Description:** copies sensor's configuration into its EEPROM in order to make it persistent between power-up cycles. This is rather long process and it takes around 10ms.
 
 |Argument|Description|
