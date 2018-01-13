@@ -130,6 +130,35 @@ To set precision, pass those macros as the last argument:
 
 <hr>
 
+### ds18b20search( port, direction, portin, mask, romcnt, roms, buflen  )
+**Description:** searches for any DS18B20 sensors connected to the given pin and returns concatenated ROMs of connected sensors in `roms` array. Subsequent ROMs consist of 8 byte portions of the array: `roms[0-7]`, `roms[8-15]` and so on. The array should be allocated by user beforehand and it's length (in bytes) should be passed as `buflen` argument. Number of detected senors is written to variable pointed by `romcnt` pointer.
+
+**Note:** In order to use this function, romsearch module has to be activated during the compilation. This can be achieved by adding `MODULE_ROMSEARCH=1` argument to the `make` invocation. In case you are using some IDE, adding `romsearch.c` file to the project should be sufficient. Also, please be aware that `ds18b20/romsearch.h` header file has to be included in your code.
+
+**Code sample:**
+```c
+uint8_t roms[8 * 8]; //ROM buffer - we're expecting 8 sensors max and each ROM is 8 bytes long
+uint8_t count; //The number of actually connected sensors
+ds18b20romsearch( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &count, roms, sizeof( roms ) );
+
+//At this points, if everything succeeds, we should have ROM codes loaded into roms array and number of connected sensors stored in the count variable
+//The first ROM is stored at roms[0-7], the second roms[8-15] and so on...
+//For instance, to read the data from second sensor:
+ds18b20read( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &roms[8] );
+```
+
+|Argument|Description|
+|--------|-----------|
+|`volatile uint8_t *port`|Port output register address|
+|`volatile uint8_t *direction`|Port direction register address|
+|`volatile uint8_t *portin`|Port input register address|
+|`uint8_t mask`|Bit mask (describes on which pin sensor is connected)|
+|`uint8_t *romcnt`|ROM count is returned through this pointer|
+|`uint8_t *roms`|ROMs are returned in this array|
+|`uint16_t buflen`|`roms` array size in bytes|
+
+<hr>
+
 Every function described above also returns an error code. Those are possible values:
 
 | Value |       Macro        | Description |
