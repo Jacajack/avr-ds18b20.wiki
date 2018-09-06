@@ -137,6 +137,7 @@ To set precision, pass those macros as the last argument:
 
 **Code sample:**
 ```c
+int16_t temperature; //Temperature value; Needs to be divided by 16 to get the actual temperature
 uint8_t roms[8 * 8]; //ROM buffer - we're expecting 8 sensors max and each ROM is 8 bytes long
 uint8_t count; //The number of actually connected sensors
 ds18b20romsearch( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &count, roms, sizeof( roms ) );
@@ -144,7 +145,7 @@ ds18b20romsearch( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &count, roms, sizeof( roms )
 //At this points, if everything succeeds, we should have ROM codes loaded into roms array and number of connected sensors stored in the count variable
 //The first ROM is stored at roms[0-7], the second roms[8-15] and so on...
 //For instance, to read the data from second sensor:
-ds18b20read( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &roms[8] );
+ds18b20read( &PORTA, &DDRA, &PINA, ( 1 << 0 ), &roms[8], &temperature );
 ```
 
 |Argument|Description|
